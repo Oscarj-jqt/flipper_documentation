@@ -26,10 +26,10 @@ Le projet mobilise des compétences en développement frontend, backend, archite
 
 # 2. Équipe Projet
 
-- Fouad Lamnaouar – Chef de projet / Développeur Full Stack
+- Fouad Lamnaouar – Chef de projet / Lead Tech
 - Gabrielle M’Foumoune – Développeuse Frontend
 - Harvyn Pillah – Développeur Frontend
-- Danali Mabanza – Développeur Backend
+- Danali Mabanza – Développeur Frontend
 - Oscar Jacquet – Développeur Backend
 
 ---
