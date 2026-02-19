@@ -1,11 +1,10 @@
-
 # Gestion Git du projet Flipper
 
 ## Architecture des repositories
 
 Le projet Flipper est organisé en plusieurs repositories distincts :
 
-- Flipper_back → Backend (GO ou Node.js, WebSocket, logique serveur)
+- Flipper_back → Backend (Go ou Node.js, WebSocket, logique serveur)
 - Flipper_front → Frontend (Three.js, interface utilisateur)
 - Flipper_documentation → Documentation technique et fonctionnelle
 - Flipper_Center → Repository central regroupant les autres via Git Submodules
@@ -25,6 +24,8 @@ Flipper_Center
 Le repository central ne contient pas directement le code du back et du front.
 Il contient des références vers des commits précis de chaque repository.
 
+La mise à jour de ces références est automatisée via GitHub Actions.
+
 
 ## Cloner le projet correctement
 
@@ -38,44 +39,69 @@ git submodule init
 git submodule update
 
 
-## Workflow de travail
+# Workflow de travail
 
-### Modifier le backend
+## Principe général
+
+Chaque repository (back, front, documentation) est développé indépendamment.
+Le repository central est mis à jour automatiquement par CI/CD à chaque push sur main.
+Il n’est plus nécessaire de mettre à jour manuellement les submodules dans Flipper_Center.
+
+
+## Modifier le backend
 
 cd back
-
-Créer une branche :
-
 git checkout -b feature/nom-feature
 
-Développer puis :
+Développement :
 
 git add .
-git commit -m "Ajout nouvelle feature"
-git push
+git commit -m "feat: description de la feature"
+git push origin feature/nom-feature
 
-Ensuite, mettre à jour le pointeur dans le repository central :
+Créer ensuite une Pull Request vers main.
+
+Après merge :
+GitHub Actions met automatiquement à jour le submodule back dans Flipper_Center.
+
+
+## Modifier le frontend
+
+cd front
+git checkout -b feature/nom-feature
+
+git add .
+git commit -m "feat: description de la feature"
+git push origin feature/nom-feature
+
+Créer une Pull Request.
+
+Après merge :
+Le submodule front est mis à jour automatiquement dans Flipper_Center.
+
+
+## Modifier la documentation
+
+cd docs
+git checkout -b feature/nom-feature
+git add .
+git commit -m "docs: mise à jour documentation"
+git push origin feature/nom-feature
+
+Après merge :
+Le submodule docs est mis à jour automatiquement.
+
+
+## Ce qu’il ne faut plus faire
+
+Ne plus faire :
 
 cd ..
 git add back
 git commit -m "Update back submodule"
 git push
 
-
-### Modifier le frontend
-
-cd front
-git checkout -b feature/nom-feature
-git add .
-git commit -m "Ajout nouvelle feature"
-git push
-
-Puis mettre à jour le repository central :
-
-cd ..
-git add front
-git commit -m "Update front submodule"
-git push
+La mise à jour du repository central est automatisée.
 
 
 ## Gestion des branches
@@ -84,48 +110,43 @@ git push
   git checkout -b feature/nom-feature
 
 - Ne jamais travailler directement sur la branche principale main.
-- Toujours créer une Pull Request sur GitHub pour validation avant fusion.
-- Une relecture par au moins un autre membre est recommandée avant merge.
+- Toujours passer par une Pull Request.
+- Une relecture est recommandée avant merge.
 
 
 ## Gestion avec GitHub Projects
 
-Nous utilisons GitHub Projects pour organiser et suivre l’avancement du projet Flipper.
+Nous utilisons GitHub Projects pour organiser et suivre l’avancement du projet.
 
-### Colonnes du tableau
+### Colonnes
 
-- Backlog  
-  Idées et tâches identifiées mais non planifiées.
-
-- To Do  
-  Tâches prêtes à être développées.
-
-- In Progress  
-  Tâches en cours de développement.
-
-- In Review  
-  Tâches terminées, en attente de validation.
-
-- Done  
-  Tâches validées et intégrées.
-
-- Bugs  
-  Problèmes identifiés à corriger.
+- Backlog
+- To Do
+- In Progress
+- In Review
+- Done
+- Bugs
 
 
-## Méthodologie de travail
+## Méthodologie
 
-1. Toute nouvelle fonctionnalité ou bug est ajouté dans le tableau GitHub Projects.
-2. Une tâche passe en In Progress lorsqu’un membre commence à travailler dessus.
-3. Une Pull Request est créée à la fin du développement.
-4. Après validation, la tâche passe en Done.
-5. Les bugs suivent le même cycle.
+1. Toute fonctionnalité ou bug est créé sous forme d’Issue.
+2. Une branche est créée à partir de cette issue.
+3. Une Pull Request est ouverte.
+4. Après validation, la PR est merge.
+5. Le repository central est automatiquement mis à jour.
 
 
 ## Points importants concernant les submodules
 
-- Toujours mettre à jour le repository central après modification d’un submodule.
-- Ne jamais modifier directement le code d’un submodule depuis Flipper_Center sans être positionné dans le dossier du submodule.
+- Ne jamais modifier directement un submodule depuis Flipper_Center.
+- Toujours travailler dans le repository concerné (back, front, docs).
 - Vérifier l’état des submodules :
 
 git submodule status
+
+
+## Résumé architecture
+
+Chaque repository est autonome.
+Flipper_Center sert de point d’intégration global synchronisé automatiquement.
