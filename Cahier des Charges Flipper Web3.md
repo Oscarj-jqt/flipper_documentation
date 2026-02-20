@@ -34,13 +34,11 @@ Le projet mobilise des compétences en développement frontend, backend, archite
 
 ---
 
-# 3. Objectifs
+# 3. Objectifs du projet 
 
-## 3.1 Objectif principal
+Recréer un flipper virtuel complet, pour remmettre ce jeu d'arcade rétro au goût du jour en utilisant des technologies web modernes.
 
-Développer un flipper virtuel complet composé de plusieurs applications synchronisées en temps réel via WebSockets.
-
-## 3.2 Objectifs secondaires
+## 3.1 Objectifs principale
 
 - Reproduire une physique crédible (gravité, collisions, rebonds)
 - Mettre en place une architecture événementielle distribuée
@@ -59,7 +57,7 @@ Développer un flipper virtuel complet composé de plusieurs applications synchr
 - Moteur physique (Cannon.js, Ammo.js ou Rapier)
 - Backglass (affichage score et animations)
 - DMD (Dot Matrix Display)
-- Serveur Node.js + WebSockets (Socket.io)
+- Serveur Go + WebSockets (Gorilla WebSocket)
 - Intégration IoT (contrôleurs + solénoïdes)
 - Documentation technique
 - Présentation orale
@@ -79,7 +77,7 @@ Développer un flipper virtuel complet composé de plusieurs applications synchr
 Le système repose sur une architecture événementielle centralisée.
 
 - Le Playfield détecte les interactions physiques.
-- Les événements sont envoyés au serveur Node.js.
+- Les événements sont envoyés au serveur Go.
 - Le serveur synchronise le score, les affichages et les retours physiques.
 - Le serveur est autoritaire concernant l’état global de la partie.
 
@@ -92,7 +90,7 @@ graph TD
     Backglass["Backglass<br/>(Canvas / Three.js)"]
     DMD["DMD<br/>(HTML5 Canvas)"]
 
-    Server["Serveur Central<br/>(Go - HTTP + WebSockets)<br/>Alternative : Node.js + Express + Socket.io"]
+    Server["Serveur Central<br/>(Go - HTTP + Gorilla WebSocket)"]
 
     Database["PostgreSQL<br/>(Scores / Parties / Joueurs / Configurations)"]
 
@@ -169,11 +167,12 @@ Fonctionnalités :
 - Simulation d’un écran rétro
 - Affichage dynamique des messages
 
-## 6.4 Serveur Node.js
+## 6.4 Serveur Go
 
 Technologies :
-- Node.js
-- Socket.io
+- Go (Golang)
+- Gorilla WebSocket
+- pgx (driver PostgreSQL)
 
 Fonctionnalités :
 - Centralisation des événements
@@ -181,6 +180,7 @@ Fonctionnalités :
 - Gestion du score global
 - Communication avec IoT
 - Architecture event-driven
+- Haute performance et faible latence
 
 ## 6.5 IoT 1 – Solénoïdes
 
