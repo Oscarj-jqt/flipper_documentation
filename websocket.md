@@ -26,7 +26,7 @@ Attendu côté logs (au moment des connexions) :
 On lance `wscat` via un conteneur Node, sur le réseau du compose (recommandé sous Windows) :
 
 ```bash
-docker run --rm -it --network flipper_net node:20-alpine sh -lc "npm i -g wscat && wscat -c ws://backend:8080/ws"
+docker run --rm -it --network back_flipper_net node:20-alpine sh -lc "npm i -g wscat && wscat -c ws://backend:8080/ws"
 ```
 
 Attendu :
