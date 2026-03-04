@@ -4,6 +4,19 @@
 - `GET /ws`
 - URL (host) : `ws://localhost:${APP_PORT}/ws` (ex: `ws://localhost:8080/ws`)
 
+## 0) Test automatisé (Go)
+Avant de tester via Docker, tu peux valider rapidement le handler WebSocket avec un test fonctionnel Go.
+
+Depuis `back/` :
+
+```bash
+go test ./internal/transport/ws -v
+```
+
+Attendu :
+- `PASS` / `ok ...`
+- le test valide qu’au moins **2 clients** reçoivent un message en **broadcast**.
+
 ## 1) Démarrer
 Depuis `back/` 
 
